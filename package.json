@@ -1,0 +1,45 @@
+{
+  "name": "searchgalapi",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:netlify": "netlify dev",
+    "dev:wrangler": "wrangler dev",
+    "generate": "node scripts/generate-indices.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint",
+    "lint:fix": "biome lint --write",
+    "check:charlotte": "node scripts/check-charlotte.mjs",
+    "check": "tsc --noEmit && biome lint",
+    "check:search-http": "vitest run scripts/search-http.spec.mjs",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-only",
+  "description": "",
+  "packageManager": "bun@1.4.5",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@cloudflare/workers-types": "^4.20260331.1",
+    "@netlify/functions": "^5.1.5",
+    "@types/node": "^26.6.10",
+    "@vercel/node": "^5.6.22",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.79.0"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "sharp",
+    "workerd"
+  ],
+  "engines": {
+    "node": "26.x"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  }
+}

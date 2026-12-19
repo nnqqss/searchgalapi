@@ -1,0 +1,16 @@
+services:
+  searchgal:
+    image: jurangren/searchgal-api:latest
+    container_name: searchgal-api
+    ports:
+      - "8787:8787"
+    environment:
+      # TouchGal 官方 API token（可选），在 developer.touchgal.com 申请
+      - TOUCHGAL_API_TOKEN=${TOUCHGAL_API_TOKEN:-}
+      # Charlotte 专用搜索接口（两项均配置后启用）
+      - CHARLOTTE_BASE_URL=${CHARLOTTE_BASE_URL:-}
+      - CHARLOTTE_API_KEY=${CHARLOTTE_API_KEY:-}
+      # 玖黎ACG 专用搜索接口（两项均配置后启用）
+      - JIULIACG_BASE_URL=${JIULIACG_BASE_URL:-}
+      - JIULIACG_API_KEY=${JIULIACG_API_KEY:-}
+    restart: unless-stopped
